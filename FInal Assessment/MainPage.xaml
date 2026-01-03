@@ -1,0 +1,51 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="FInal_Assessment.MainPage"
+             BackgroundColor="#f0f0f0">
+
+    <Grid RowDefinitions="Auto, Auto, Auto, *, Auto" 
+          ColumnDefinitions="*, *" 
+          Padding="20" RowSpacing="15">
+
+        <Label Text="Vehicle Tracker Setup" 
+               FontSize="24" FontAttributes="Bold" 
+               Grid.Row="0" Grid.ColumnSpan="2" 
+               HorizontalOptions="Center" TextColor="#333"/>
+
+        <Frame Grid.Row="1" Grid.ColumnSpan="2" CornerRadius="10" BackgroundColor="White">
+            <VerticalStackLayout>
+                <Label Text="Network Status:" TextColor="Gray"/>
+                <Label x:Name="lblConnectivity" Text="Checking..." FontSize="18" TextColor="Black" FontAttributes="Bold"/>
+            </VerticalStackLayout>
+        </Frame>
+
+        <Frame Grid.Row="2" Grid.Column="0" Margin="0,0,5,0" CornerRadius="10" BackgroundColor="#2196F3">
+            <VerticalStackLayout>
+                <Label Text="Latitude" TextColor="White"/>
+                <Label x:Name="lblLat" Text="..." FontSize="16" TextColor="White" FontAttributes="Bold"/>
+            </VerticalStackLayout>
+        </Frame>
+
+        <Frame Grid.Row="2" Grid.Column="1" Margin="5,0,0,0" CornerRadius="10" BackgroundColor="#2196F3">
+            <VerticalStackLayout>
+                <Label Text="Longitude" TextColor="White"/>
+                <Label x:Name="lblLong" Text="..." FontSize="16" TextColor="White" FontAttributes="Bold"/>
+            </VerticalStackLayout>
+        </Frame>
+
+        <VerticalStackLayout Grid.Row="3" Grid.ColumnSpan="2" Spacing="10" VerticalOptions="Center">
+            <Label Text="Enter Trip ID:" TextColor="#333"/>
+
+            <Entry x:Name="txtTripId" Placeholder="e.g. TRIP-2026-A" BackgroundColor="White" TextColor="Black"/>
+
+            <Label x:Name="lblError" TextColor="Red" IsVisible="False" />
+
+            <Button Text="Save to Local Database" Clicked="OnSaveClicked" BackgroundColor="#2196F3" TextColor="White"/>
+
+            <Label x:Name="lblStatus" TextColor="Green" HorizontalOptions="Center"/>
+        </VerticalStackLayout>
+
+    </Grid>
+
+</ContentPage>
