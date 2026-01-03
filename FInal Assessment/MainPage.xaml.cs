@@ -1,7 +1,7 @@
 ﻿using Microsoft.Maui.Devices.Sensors;
 using Microsoft.Maui.Networking;
 
-namespace FInal_Assessment; // <--- This MUST match the x:Class in Step 1
+namespace FInal_Assessment; 
 
 public partial class MainPage : ContentPage
 {
@@ -10,7 +10,7 @@ public partial class MainPage : ContentPage
 
     public MainPage()
     {
-        InitializeComponent(); // This error will disappear now
+        InitializeComponent(); 
     }
 
     protected override async void OnAppearing()
@@ -77,7 +77,7 @@ public partial class MainPage : ContentPage
         lblError.IsVisible = false;
         txtTripId.BackgroundColor = Colors.White;
 
-        // Ensure DatabaseService is also using the correct namespace!
+        
         await DatabaseService.AddTripAsync(inputId, currentLat, currentLong);
 
         lblStatus.Text = "Saved successfully!";

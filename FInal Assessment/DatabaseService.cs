@@ -20,7 +20,7 @@ namespace FInal_Assessment
             // 2. Create the connection
             _db = new SQLiteAsyncConnection(databasePath);
 
-            // 3. Create the table based on our TripLog model
+            // 3. Create the table based on TripLog model
             await _db.CreateTableAsync<TripLog>();
         }
 
